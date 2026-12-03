@@ -7,20 +7,19 @@
 <meta name="description" content="Nicholas Giangregorio — Graduate Student in Business Analytics at Babson College. Analytics projects, education, and experience. Actively seeking a Business Analytics internship.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0f1a;
-    --bg-alt: #11172a;
-    --card: #141b30;
-    --card-border: #262f4d;
-    --text: #e7e9f3;
-    --muted: #9099b8;
-    --accent: #7c5cff;
-    --accent-2: #22d3ee;
-    --gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
-    --radius: 16px;
-    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --bg: #f3ecdc;
+    --bg-alt: #ebe1cb;
+    --card: #faf5e8;
+    --card-border: #c9b990;
+    --text: #2b241c;
+    --muted: #6e6250;
+    --accent: #7a2e2a;
+    --accent-2: #33502f;
+    --radius: 3px;
+    --shadow: 4px 4px 0 rgba(43, 36, 28, 0.08);
   }
 
   * { box-sizing: border-box; }
@@ -29,18 +28,16 @@
 
   body {
     margin: 0;
-    background: radial-gradient(1200px 600px at 80% -10%, rgba(124, 92, 255, 0.18), transparent 60%),
-                radial-gradient(900px 500px at -10% 10%, rgba(34, 211, 238, 0.12), transparent 55%),
-                var(--bg);
+    background: var(--bg);
     color: var(--text);
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    font-family: "Lora", Georgia, "Times New Roman", serif;
+    line-height: 1.65;
   }
 
-  h1, h2, h3 { font-family: "Sora", "Inter", sans-serif; letter-spacing: -0.02em; }
+  h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; letter-spacing: 0; }
 
-  a { color: var(--accent-2); }
+  a { color: var(--accent); text-decoration-color: rgba(122, 46, 42, 0.45); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-2); }
 
   .wrap {
     max-width: 880px;
@@ -53,9 +50,8 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    backdrop-filter: saturate(180%) blur(14px);
-    background: rgba(11, 15, 26, 0.72);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--bg);
+    border-bottom: 3px double var(--card-border);
   }
   nav.topnav .wrap {
     display: flex;
@@ -65,14 +61,14 @@
     gap: 1rem;
   }
   .brand {
-    font-family: "Sora", sans-serif;
+    font-family: "Playfair Display", serif;
     font-weight: 800;
-    font-size: 1.05rem;
+    font-size: 1.2rem;
     color: var(--text);
     text-decoration: none;
     white-space: nowrap;
   }
-  .brand span { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .brand span { color: var(--accent); }
   .nav-links {
     display: flex;
     gap: 1.25rem;
@@ -87,12 +83,13 @@
   .nav-links a {
     color: var(--muted);
     text-decoration: none;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 500;
+    font-style: italic;
     white-space: nowrap;
     transition: color 0.2s ease;
   }
-  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover { color: var(--accent); }
 
   /* ---------- Hero ---------- */
   header.hero {
@@ -100,19 +97,19 @@
     padding-block: 4.5rem 3rem;
   }
   .avatar-ring {
-    width: 96px;
-    height: 96px;
+    width: 92px;
+    height: 92px;
     margin: 0 auto 1.5rem;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--gradient);
-    font-family: "Sora", sans-serif;
+    background: var(--card);
+    border: 3px double var(--accent);
+    font-family: "Playfair Display", serif;
     font-weight: 800;
-    font-size: 1.8rem;
-    color: #0b0f1a;
-    box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.15), var(--shadow);
+    font-size: 1.7rem;
+    color: var(--accent);
   }
   header.hero h1 {
     font-size: clamp(2.1rem, 6vw, 3.2rem);
@@ -121,15 +118,14 @@
   }
   header.hero .tagline {
     font-size: clamp(1rem, 2.6vw, 1.25rem);
+    font-style: italic;
     color: var(--muted);
     margin: 0 0 1.75rem;
   }
   header.hero .tagline .highlight {
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent);
     font-weight: 600;
+    font-style: normal;
   }
 
   .contact-links {
@@ -147,35 +143,38 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.55rem 1.1rem;
-    border-radius: 999px;
+    border-radius: var(--radius);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
+    letter-spacing: 0.02em;
     border: 1px solid var(--card-border);
     background: var(--card);
     color: var(--text);
-    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
   }
-  .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
   .btn.primary {
-    background: var(--gradient);
-    color: #0b0f1a;
-    border: none;
+    background: var(--accent);
+    color: var(--card);
+    border: 1px solid var(--accent);
   }
+  .btn.primary:hover { background: var(--accent-2); border-color: var(--accent-2); color: var(--card); }
   .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
   .location-badge {
     display: inline-block;
     font-size: 0.85rem;
+    font-style: italic;
     color: var(--muted);
     border: 1px dashed var(--card-border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.25rem 0.9rem;
   }
 
   /* ---------- Sections ---------- */
   section { padding-block: 2.75rem; scroll-margin-top: 4.5rem; }
-  section + section { border-top: 1px solid rgba(255, 255, 255, 0.05); }
+  section + section { border-top: 1px solid var(--card-border); }
 
   .section-head {
     display: flex;
@@ -184,10 +183,11 @@
     margin-bottom: 1.75rem;
   }
   .section-head .num {
-    font-family: "Sora", sans-serif;
-    font-size: 0.85rem;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 0.95rem;
     font-weight: 700;
-    color: var(--accent-2);
+    color: var(--accent);
   }
   .section-head h2 {
     font-size: clamp(1.4rem, 3vw, 1.8rem);
@@ -198,15 +198,14 @@
 
   /* ---------- Cards ---------- */
   .card {
-    background: linear-gradient(180deg, var(--card), var(--bg-alt));
+    background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: var(--radius);
     padding: 1.4rem 1.5rem;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(124, 92, 255, 0.5);
+    border-color: var(--accent);
     box-shadow: var(--shadow);
   }
   .card + .card { margin-top: 1rem; }
@@ -220,16 +219,16 @@
   }
   .entry-header h3 { margin: 0; font-size: 1.08rem; }
   .entry-dates {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 600;
+    font-style: italic;
     color: var(--accent-2);
-    background: rgba(34, 211, 238, 0.1);
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
+    border-bottom: 1px solid var(--accent-2);
+    padding: 0 0.1rem;
     white-space: nowrap;
   }
-  .entry-subtitle { color: var(--muted); font-size: 0.92rem; margin: 0.3rem 0 0.75rem; }
-  .card ul { margin: 0; padding-left: 1.1rem; color: #c7cce0; }
+  .entry-subtitle { color: var(--muted); font-size: 0.92rem; font-style: italic; margin: 0.3rem 0 0.75rem; }
+  .card ul { margin: 0; padding-left: 1.1rem; color: var(--text); }
   .card ul li { margin-bottom: 0.35rem; }
   .card ul li:last-child { margin-bottom: 0; }
 
@@ -247,9 +246,8 @@
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--accent);
-    background: rgba(124, 92, 255, 0.12);
-    padding: 0.2rem 0.6rem;
-    border-radius: 6px;
+    border-bottom: 1px solid var(--accent);
+    padding: 0 0.1rem 0.15rem;
     margin-bottom: 0.65rem;
   }
 
@@ -267,19 +265,18 @@
     display: inline-block;
     background: var(--card);
     border: 1px solid var(--card-border);
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 0.5rem 1rem;
     font-size: 0.9rem;
     font-weight: 500;
     position: relative;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
   }
   ul.skills li span:hover {
-    border-color: transparent;
-    background: var(--gradient);
-    color: #0b0f1a;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--card);
     font-weight: 700;
-    transform: translateY(-2px);
   }
 
   /* ---------- Experience timeline ---------- */
@@ -292,13 +289,12 @@
   .timeline .card::before {
     content: "";
     position: absolute;
-    left: -2.05rem;
-    top: 1.6rem;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--gradient);
-    box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.15);
+    left: -2.1rem;
+    top: 1.65rem;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border: 1px solid var(--bg);
   }
 
   /* ---------- Reveal animation ---------- */
@@ -322,15 +318,16 @@
     font-size: 0.9rem;
   }
   footer a { color: var(--muted); text-decoration: none; }
-  footer a:hover { color: var(--accent-2); }
+  footer a:hover { color: var(--accent); }
   .back-to-top {
     display: inline-block;
     margin-top: 1rem;
     font-size: 0.8rem;
+    font-style: italic;
     color: var(--muted);
     text-decoration: none;
     border: 1px solid var(--card-border);
-    border-radius: 999px;
+    border-radius: var(--radius);
     padding: 0.4rem 0.9rem;
   }
   .back-to-top:hover { color: var(--text); border-color: var(--accent); }
@@ -389,7 +386,7 @@
   </header>
 
   <section id="about" class="reveal">
-    <div class="section-head"><span class="num">01</span><h2>About</h2></div>
+    <div class="section-head"><span class="num">I.</span><h2>About</h2></div>
     <p class="lede">
       I'm a graduate student pursuing an M.S. in Business Analytics at Babson College's F.W. Olin Graduate
       School of Business. I like turning messy data into clear, actionable business insight — using tools
@@ -399,7 +396,7 @@
   </section>
 
   <section id="internship" class="reveal">
-    <div class="section-head"><span class="num">02</span><h2>Business Analytics &amp; Internship Search</h2></div>
+    <div class="section-head"><span class="num">II.</span><h2>Business Analytics &amp; Internship Search</h2></div>
     <p class="lede">
       I'm drawn to business analytics because it turns ambiguous business questions into clear, data-backed
       decisions. Across my coursework and independent projects I've used Python, SQL, Tableau, Power BI,
@@ -424,7 +421,7 @@
   </section>
 
   <section id="education" class="reveal">
-    <div class="section-head"><span class="num">03</span><h2>Education</h2></div>
+    <div class="section-head"><span class="num">III.</span><h2>Education</h2></div>
 
     <div class="card">
       <div class="entry-header">
@@ -447,7 +444,7 @@
   </section>
 
   <section id="projects" class="reveal">
-    <div class="section-head"><span class="num">04</span><h2>Analytical Projects</h2></div>
+    <div class="section-head"><span class="num">IV.</span><h2>Analytical Projects</h2></div>
 
     <div class="projects-grid">
       <div class="card">
@@ -493,7 +490,7 @@
   </section>
 
   <section id="skills" class="reveal">
-    <div class="section-head"><span class="num">05</span><h2>Technical Skills</h2></div>
+    <div class="section-head"><span class="num">V.</span><h2>Technical Skills</h2></div>
     <ul class="skills">
       <li><span>Python</span></li>
       <li><span>SQL</span></li>
@@ -507,7 +504,7 @@
   </section>
 
   <section id="experience" class="reveal">
-    <div class="section-head"><span class="num">06</span><h2>Experience</h2></div>
+    <div class="section-head"><span class="num">VI.</span><h2>Experience</h2></div>
 
     <div class="timeline">
       <div class="card">
